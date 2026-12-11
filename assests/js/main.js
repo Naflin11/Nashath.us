@@ -1007,3 +1007,99 @@ document.addEventListener("DOMContentLoaded", () => {
   restartAuto();
 
 });
+
+
+document.querySelectorAll(".nashServices__card").forEach(card => {
+
+  const lineId = card.getAttribute("data-line");
+  const line = document.getElementById(lineId);
+
+  if (!line) return;
+
+  card.addEventListener("mouseenter", () => {
+    line.classList.add("active");
+  });
+
+  card.addEventListener("mouseleave", () => {
+    line.classList.remove("active");
+  });
+
+  card.addEventListener("focus", () => {
+    line.classList.add("active");
+  });
+
+  card.addEventListener("blur", () => {
+    line.classList.remove("active");
+  });
+
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const hero = document.querySelector(".eventHero");
+
+  if (!hero) return;
+
+  const spotlight = hero.querySelector(".eventHero__spotlight");
+  const coins = hero.querySelectorAll(".heroCoin");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  const finePointer = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  );
+
+  if (reducedMotion.matches || !finePointer.matches) return;
+
+  let frameRequested = false;
+  let mouseX = 0.5;
+  let mouseY = 0.5;
+
+  hero.addEventListener("pointermove", (e) => {
+    const rect = hero.getBoundingClientRect();
+
+    mouseX = (e.clientX - rect.left) / rect.width;
+    mouseY = (e.clientY - rect.top) / rect.height;
+
+    if (frameRequested) return;
+
+    frameRequested = true;
+
+    requestAnimationFrame(() => {
+
+      spotlight.style.setProperty(
+        "--mouse-x",
+        `${mouseX * 100}%`
+      );
+
+      spotlight.style.setProperty(
+        "--mouse-y",
+        `${mouseY * 100}%`
+      );
+
+      coins.forEach((coin, index) => {
+        const depth = (index + 1) * 5;
+
+        const moveX = (mouseX - 0.5) * depth;
+        const moveY = (mouseY - 0.5) * depth;
+
+        coin.style.marginLeft = `${moveX}px`;
+        coin.style.marginTop = `${moveY}px`;
+      });
+
+      frameRequested = false;
+    });
+  });
+
+  hero.addEventListener("pointerleave", () => {
+    spotlight.style.setProperty("--mouse-x", "50%");
+    spotlight.style.setProperty("--mouse-y", "40%");
+
+    coins.forEach((coin) => {
+      coin.style.marginLeft = "0px";
+      coin.style.marginTop = "0px";
+    });
+  });
+});

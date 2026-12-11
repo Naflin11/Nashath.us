@@ -9468,3 +9468,204 @@ h1 {
 .it-form-card {
   box-shadow: 0 18px 45px rgba(176,141,47,.08);
 }
+
+/* Gold italic heading words */
+.tp-process .tp-section-title span 
+.tp-process .tp-section-title span {
+  font-style: normal;
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+/* Process grid */
+.tp-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  position: relative;
+  margin-top: 65px;
+}
+
+/* Individual process step */
+.tp-process-step {
+  position: relative;
+  text-align: center;
+}
+
+/* Black and gold numbered circles */
+.tp-process-circle {
+  position: relative;
+  z-index: 2;
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #171714;
+  color: #bda568;
+  border: 1.5px solid #bda568;
+  border-radius: 50%;
+
+  font-size: 32px;
+  font-weight: 600;
+
+  box-shadow: 0 4px 18px rgba(189, 165, 104, 0.15);
+  transition: transform 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+/* Gold connecting lines */
+.tp-process-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 43px;
+  left: calc(50% + 53px);
+  width: calc(100% - 82px);
+  height: 1.5px;
+  background: #bda568;
+  z-index: 1;
+}
+
+/* Hover animation */
+.tp-process-step:hover .tp-process-circle {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(189, 165, 104, 0.25);
+}
+
+/* Keep headings aligned */
+.tp-process-step h3 {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.tp-process-step p {
+  max-width: 280px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  .tp-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px 24px;
+  }
+
+  .tp-process-step:nth-child(2)::after {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .tp-process-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .tp-process-step::after {
+    display: none;
+  }
+
+  .tp-process-step h3 {
+    min-height: unset;
+  }
+}
+
+/* Perfect circle and connecting line alignment */
+
+.tp-process-step {
+  position: relative;
+  padding-top: 0;
+}
+
+.tp-process-circle {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  box-sizing: border-box;
+  margin: 0 auto 28px;
+  z-index: 2;
+}
+
+.tp-process-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+
+  /* Vertically center the line */
+  top: 43px;
+  transform: translateY(-50%);
+
+  /* Horizontal spacing */
+  left: calc(50% + 53px);
+  width: calc(100% - 82px);
+
+  height: 1.5px;
+  background: #bda568;
+  z-index: 1;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  .tp-process-step:nth-child(2)::after {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .tp-process-step::after {
+    display: none;
+  }
+}
+
+/* Center the connecting lines with the circles */
+
+.tp-process-step:not(:last-child)::after {
+  top: 68px;
+  transform: translateY(-50%);
+}
+
+/* Keep circles aligned even on hover */
+.tp-process-step:hover .tp-process-circle {
+  transform: none;
+}
+/* Perfect center alignment */
+
+.tp-process .tp-process-step {
+  padding-top: 0 !important;
+}
+
+.tp-process .tp-process-circle {
+  margin-top: 0 !important;
+  transform: none !important;
+}
+
+.tp-process .tp-process-step:not(:last-child)::after {
+  top: 43px !important;
+  transform: translateY(-50%);
+}
+.tp-hero-feature {
+  position: relative;
+  z-index: 2;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(201,162,39,.45);
+  border-radius: 50%;
+  background: rgba(22,20,13,.92);
+  backdrop-filter: blur(14px);
+  text-align: center;
+  box-shadow: 0 25px 80px rgba(0,0,0,.4);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+}
