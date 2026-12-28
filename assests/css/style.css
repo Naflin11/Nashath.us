@@ -570,7 +570,7 @@ input:focus, select:focus, textarea:focus{
 .eventHero__bg{
   position:absolute;
   inset:0;
-  background: url("../img/elegant-white-abstract-background.jpg") center/cover no-repeat;
+  background: url("../img/elegant-white-abstract-background.webp") center/cover no-repeat;
   opacity: 1;
   filter: saturate(1.05) contrast(1.02);
   z-index: 0;
@@ -5986,7 +5986,7 @@ h1 {
       rgba(0, 0, 0, 0.75),
       rgba(0, 0, 0, 0.80)
     ),
-    url("../img/nnn.png")
+    url("../img/nnn.webp")
     center center / cover no-repeat !important;
 
   overflow: hidden;
