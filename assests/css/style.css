@@ -7634,10 +7634,10 @@ h1 {
     overflow: hidden;
 
     transform:
-      translateX(calc(-50% + var(--card-x, 0px)))
-      translateZ(var(--card-z, 0px))
-      rotateY(var(--card-rotate, 0deg))
-      scale(var(--card-scale, 1)));
+    translateX(calc(-50% + var(--card-x, 0px)))
+    translateZ(var(--card-z, 0px))
+    rotateY(var(--card-rotate, 0deg))
+    scale(var(--card-scale, 1));
 
     opacity: var(--card-opacity, 1);
     filter: brightness(var(--card-brightness, 1));
